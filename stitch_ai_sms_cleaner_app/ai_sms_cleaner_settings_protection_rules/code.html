@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Settings - AI SMS Cleaner</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "background": "#faf8ff",
+            "surface-tint": "#4059aa",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#1e3a8a",
+            "surface": "#faf8ff",
+            "outline-variant": "#c5c5d3",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container": "#eaedff",
+            "surface-container-high": "#e2e7ff",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#eef0ff",
+            "on-primary-fixed": "#00164e",
+            "surface-bright": "#faf8ff",
+            "on-secondary-fixed": "#00174b",
+            "on-surface": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#002114",
+            "primary-fixed-dim": "#b6c4ff",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-container": "#004a32",
+            "inverse-surface": "#283044",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#68dba9",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#dae2fd",
+            "on-surface-variant": "#444651",
+            "primary-fixed": "#dce1ff",
+            "inverse-primary": "#b6c4ff",
+            "on-secondary-container": "#fefcff",
+            "surface-variant": "#dae2fd",
+            "on-primary-container": "#90a8ff",
+            "secondary-fixed": "#dbe1ff",
+            "on-primary": "#ffffff",
+            "primary": "#00236f",
+            "on-background": "#131b2e",
+            "outline": "#757682",
+            "secondary": "#0051d5",
+            "on-tertiary-fixed-variant": "#005137",
+            "tertiary": "#003120",
+            "on-tertiary-container": "#4ac08f",
+            "tertiary-fixed": "#85f8c4",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#316bf3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "display-sm": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom subtle switch transitions */
+    .switch-checkbox:checked + .switch-track {
+      background-color: #004a32;
+    }
+    .switch-checkbox:checked + .switch-track .switch-thumb {
+      transform: translateX(20px);
+      background-color: #85f8c4;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex justify-center selection:bg-surface-container-high selection:text-primary">
+<!-- Mobile Frame Container (Fluid responsive, constrained on desktop) -->
+<div class="w-full max-w-md min-h-screen flex flex-col bg-background relative pb-28 shadow-2xl overflow-x-hidden">
+<!-- 1. Realistic Android Status Bar -->
+<div class="w-full h-8 px-6 pt-1.5 flex items-center justify-between text-on-surface select-none z-40 bg-surface">
+<span class="font-label-md text-label-md font-semibold tracking-tight text-on-surface">10:42</span>
+<div class="flex items-center space-x-2">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">5G</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface leading-none" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface leading-none" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- 2. Top App Bar (Material You Pattern) -->
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md px-4 h-16 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<button aria-label="Go back" class="p-2 -ml-2 rounded-full hover:bg-surface-container transition-colors text-on-surface flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg text-on-surface font-semibold tracking-tight">Settings</h1>
+</div>
+<div class="flex items-center space-x-1">
+<button aria-label="Help and documentation" class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 pt-2 space-y-6">
+<!-- SECTION 1: Cleaner Configuration -->
+<section class="space-y-2.5">
+<div class="px-1 flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="auto_mode">auto_mode</span>
+<h2 class="font-label-lg text-label-lg text-primary font-semibold tracking-wide uppercase">Cleaner Configuration</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-sm divide-y divide-outline-variant/40 overflow-hidden">
+<!-- Row 1: AI Cleaner -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex-1 pr-1">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">AI Cleaner</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Live Guard</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automatically screen background SMS</p>
+</div>
+<!-- Toggle Active (ON) -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Row 2: Automatically delete unwanted messages -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex-1 pr-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Automatically delete unwanted messages</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Purges verified scam and promotional text threads</p>
+</div>
+<!-- Toggle Active (ON) -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Row 3: Ask before deleting -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex-1 pr-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Ask before deleting</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Review questionable messages before deletion</p>
+</div>
+<!-- Toggle Inactive (OFF) -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox">
+<div class="w-12 h-7 bg-surface-container-highest border border-outline/30 peer-checked:bg-primary-container rounded-full transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-outline rounded-full peer-checked:translate-x-5 peer-checked:bg-on-primary transition-transform duration-200 shadow-sm"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Protection Rules -->
+<section class="space-y-2.5">
+<div class="px-1 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="shield">shield</span>
+<h2 class="font-label-lg text-label-lg text-primary font-semibold tracking-wide uppercase">Protection Rules</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-tertiary-container/30 px-2 py-0.5 rounded-full font-medium">5 Active Safeties</span>
+</div>
+<p class="px-1 font-body-sm text-body-sm text-on-surface-variant font-medium">Guaranteed safe categories</p>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-sm divide-y divide-outline-variant/40 overflow-hidden">
+<!-- Row 1: Always keep OTPs (Locked/Enforced) -->
+<div class="p-4 flex items-center justify-between gap-3 bg-surface-container-low/20">
+<div class="flex items-start space-x-3 flex-1">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="pin">pin</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center space-x-2">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">Always keep OTPs</span>
+<span class="material-symbols-outlined text-[16px] text-outline" data-icon="lock" title="System Enforced">lock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Verification codes &amp; authentication tokens</p>
+</div>
+</div>
+<!-- Locked ON switch -->
+<div class="w-12 h-7 bg-tertiary-container/80 rounded-full flex items-center px-1 cursor-not-allowed opacity-90" title="Security policy requires OTP protection">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full ml-auto shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Always keep bank/payment messages -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-start space-x-3 flex-1">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Always keep bank/payment messages</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">UPI, debit alerts, credit cards, ledger entries</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Row 3: Always keep personal messages -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-start space-x-3 flex-1">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="contacts">contacts</span>
+</div>
+<div class="flex-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Always keep personal messages</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Contacts &amp; conversational SMS threads</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Row 4: Always keep delivery/travel updates -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-start space-x-3 flex-1">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="flex-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Always keep delivery/travel updates</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Courier tracking, flight/train PNR confirmations</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Row 5: Always keep security alerts -->
+<div class="p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-start space-x-3 flex-1">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="gpp_good">gpp_good</span>
+</div>
+<div class="flex-1">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface block">Always keep security alerts</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Password reset warnings and account logins</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only switch-checkbox" type="checkbox">
+<div class="w-12 h-7 bg-tertiary-container rounded-full switch-track transition-colors duration-200 relative flex items-center px-1">
+<div class="w-5 h-5 bg-tertiary-fixed rounded-full switch-thumb transform translate-x-5 transition-transform duration-200 shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="check">check</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Connection & Engine Status -->
+<section class="space-y-2.5">
+<div class="px-1 flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="memory">memory</span>
+<h2 class="font-label-lg text-label-lg text-primary font-semibold tracking-wide uppercase">Connection &amp; Engine Status</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-sm divide-y divide-outline-variant/40 overflow-hidden">
+<!-- Row 1: AI Classification Model -->
+<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-surface-container-low/40 transition-colors">
+<div class="space-y-0.5">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">AI Classification Model</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Embedded offline inference pipeline</p>
+</div>
+<div class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-surface-container px-3 py-1 rounded-full border border-outline-variant/40">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Connected (On-Device Core v4.2)</span>
+</div>
+</div>
+<!-- Row 2: System SMS Webhook -->
+<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-surface-container-low/40 transition-colors">
+<div class="space-y-0.5">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">System SMS Webhook</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Android teleprompter broadcast receiver</p>
+</div>
+<div class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-surface-container px-3 py-1 rounded-full border border-outline-variant/40">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Active (Zero Delay)</span>
+</div>
+</div>
+<!-- Action Button: Benchmark -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-container-high/60 active:scale-[0.99] transition-all group" type="button">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="speed">speed</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm font-semibold text-primary block">Test connection &amp; benchmark</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Run synthetic test SMS batch</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="play_arrow">play_arrow</span>
+</button>
+</div>
+</section>
+<!-- SECTION 4: Privacy & Data -->
+<section class="space-y-2.5">
+<div class="px-1 flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="lock_open">lock_open</span>
+<h2 class="font-label-lg text-label-lg text-primary font-semibold tracking-wide uppercase">Privacy &amp; Data</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-sm divide-y divide-outline-variant/40 overflow-hidden">
+<!-- Link item 1 -->
+<a class="p-4 flex items-center justify-between hover:bg-surface-container-low/40 active:bg-surface-container transition-colors group" href="#architecture">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="security">security</span>
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">Privacy &amp; Data Architecture</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[20px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Link item 2 -->
+<a class="p-4 flex items-center justify-between hover:bg-surface-container-low/40 active:bg-surface-container transition-colors group" href="#access">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="visibility_off">visibility_off</span>
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">What AI can access</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[20px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Link item 3 -->
+<a class="p-4 flex items-center justify-between hover:bg-surface-container-low/40 active:bg-surface-container transition-colors group" href="#processing">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="data_object">data_object</span>
+<span class="font-title-sm text-title-sm font-semibold text-on-surface">How messages are processed</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[20px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- SECTION 5: Danger Zone / Control Action -->
+<section class="pt-2 pb-6">
+<button class="w-full flex items-center justify-center space-x-2.5 h-12 rounded-full border border-error text-error bg-error-container/30 hover:bg-error-container/60 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+<span class="font-title-sm text-title-sm font-semibold">Disable AI SMS Cleaner</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-2">
+          Disabling stops automated background scanning immediately.
+        </p>
+</section>
+</main>
+<!-- 3. BottomNavBar (Material Design 3 Shell) -->
+<!-- Maps exact JSON destination logic: "Dashboard", "Activity", "Rules", "Privacy" -->
+<!-- "Rules" is set to active matching the Settings & Safeguards context -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_16px_rgba(0,0,0,0.03)] border-t border-outline-variant/40">
+<!-- Tab 1: Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors rounded-xl" href="#dashboard">
+<span class="material-symbols-outlined text-[22px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<!-- Tab 2: Activity -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors rounded-xl" href="#activity">
+<span class="material-symbols-outlined text-[22px]" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm mt-0.5">Activity</span>
+</a>
+<!-- Tab 3: Rules (ACTIVE as per JSON command) -->
+<a class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container text-primary dark:text-inverse-primary rounded-full px-5 py-1.5 font-semibold" href="#rules">
+<span class="material-symbols-outlined text-[22px]" data-icon="tune" style="font-variation-settings: 'FILL' 1;">tune</span>
+<span class="font-label-sm text-label-sm mt-0.5">Rules</span>
+</a>
+<!-- Tab 4: Privacy -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors rounded-xl" href="#privacy">
+<span class="material-symbols-outlined text-[22px]" data-icon="security">security</span>
+<span class="font-label-sm text-label-sm mt-0.5">Privacy</span>
+</a>
+</nav>
+</div>
+
+
+</body></html>

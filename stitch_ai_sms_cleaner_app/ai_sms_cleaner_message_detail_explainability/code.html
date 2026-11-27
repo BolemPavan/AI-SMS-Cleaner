@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AI SMS Cleaner - Message Detail Analysis</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Inter Google Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim from Design System -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "error-container": "#ffdad6",
+                  "background": "#faf8ff",
+                  "surface-tint": "#4059aa",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-container": "#1e3a8a",
+                  "surface": "#faf8ff",
+                  "outline-variant": "#c5c5d3",
+                  "on-secondary-fixed-variant": "#003ea8",
+                  "surface-container": "#eaedff",
+                  "surface-container-high": "#e2e7ff",
+                  "error": "#ba1a1a",
+                  "inverse-on-surface": "#eef0ff",
+                  "on-primary-fixed": "#00164e",
+                  "surface-bright": "#faf8ff",
+                  "on-secondary-fixed": "#00174b",
+                  "on-surface": "#131b2e",
+                  "surface-dim": "#d2d9f4",
+                  "on-tertiary-fixed": "#002114",
+                  "primary-fixed-dim": "#b6c4ff",
+                  "surface-container-low": "#f2f3ff",
+                  "tertiary-container": "#004a32",
+                  "inverse-surface": "#283044",
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed-variant": "#264191",
+                  "on-error-container": "#93000a",
+                  "tertiary-fixed-dim": "#68dba9",
+                  "on-error": "#ffffff",
+                  "surface-container-highest": "#dae2fd",
+                  "on-surface-variant": "#444651",
+                  "primary-fixed": "#dce1ff",
+                  "inverse-primary": "#b6c4ff",
+                  "on-secondary-container": "#fefcff",
+                  "surface-variant": "#dae2fd",
+                  "on-primary-container": "#90a8ff",
+                  "secondary-fixed": "#dbe1ff",
+                  "on-primary": "#ffffff",
+                  "primary": "#00236f",
+                  "on-background": "#131b2e",
+                  "outline": "#757682",
+                  "secondary": "#0051d5",
+                  "on-tertiary-fixed-variant": "#005137",
+                  "tertiary": "#003120",
+                  "on-tertiary-container": "#4ac08f",
+                  "tertiary-fixed": "#85f8c4",
+                  "secondary-fixed-dim": "#b4c5ff",
+                  "on-secondary": "#ffffff",
+                  "secondary-container": "#316bf3"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "spacing-xs": "0.5rem",
+                  "gutter-mobile": "0.75rem",
+                  "spacing-3xl": "2.5rem",
+                  "spacing-md": "1rem",
+                  "spacing-4xs": "0.125rem",
+                  "spacing-xl": "1.5rem",
+                  "margin-mobile": "1rem",
+                  "spacing-sm": "0.75rem",
+                  "spacing-3xs": "0.25rem",
+                  "spacing-2xs": "0.375rem",
+                  "spacing-lg": "1.25rem",
+                  "margin-tablet": "1.5rem",
+                  "spacing-2xl": "2rem",
+                  "gutter-tablet": "1rem"
+          },
+          "fontFamily": {
+                  "headline-lg": ["Inter"],
+                  "title-lg": ["Inter"],
+                  "title-md": ["Inter"],
+                  "body-sm": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "label-lg": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "title-sm": ["Inter"],
+                  "body-md": ["Inter"],
+                  "display-sm": ["Inter"],
+                  "headline-sm": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "label-md": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                  "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+                  "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                  "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                  "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                  "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                  "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                  "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                  "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+                  "display-sm": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+                  "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+                  "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+                  "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                  "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex justify-center selection:bg-primary selection:text-on-primary">
+<!-- Mobile Viewport Container (Simulating Android Edge-to-Edge Experience) -->
+<div class="w-full max-w-[440px] bg-background min-h-screen flex flex-col relative pb-10">
+<!-- 1. Android System Status Bar (Edge-to-Edge) -->
+<div class="w-full h-10 pt-2 px-6 flex justify-between items-center bg-surface select-none z-40">
+<span class="text-label-md font-label-md font-semibold text-on-surface">10:42 AM</span>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="text-label-sm font-label-sm font-bold tracking-tight">5G</span>
+<span class="material-symbols-outlined text-[17px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- 2. Top App Bar (Task-focused sub-page: BottomNavBar suppressed per Semantic Shell rules) -->
+<header class="flex justify-between items-center w-full px-4 h-16 bg-surface shadow-sm sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<button aria-label="Back to Activity" class="flex items-center gap-1 text-on-surface p-2 rounded-full hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+<span class="text-label-lg font-label-lg text-primary font-semibold">Back to Activity</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Share or report SMS" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface-variant active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button aria-label="More options" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface-variant active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Canvas Container -->
+<main class="flex-1 px-4 pt-3 flex flex-col gap-4">
+<!-- Breadcrumb Context & Title -->
+<div class="flex items-center justify-between px-1">
+<div>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-primary font-bold">Analysis Canvas</span>
+<h1 class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Message Analysis</h1>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">memory</span>
+          On-device ML
+        </span>
+</div>
+<!-- 3. Sender & Time Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary font-title-lg">
+<span class="material-symbols-outlined text-2xl text-primary">store</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-title-md font-title-md text-on-surface font-semibold">STORE</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">VM-STORE</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Commercial Shortcode Sender • <span class="font-medium text-primary">Promotional</span></p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-error bg-error-container px-2 py-0.5 rounded-full font-semibold">
+<span class="material-symbols-outlined text-[13px]">gpp_bad</span>
+            Unverified
+          </span>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="">Received: <strong class="text-on-surface font-medium">Today, 10:14 AM</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">sim_card</span>
+<span class="bg-surface-container-low px-2 py-0.5 rounded text-on-surface font-medium">SIM 1 (Personal)</span>
+</div>
+</div>
+</section>
+<!-- 4. Verbatim Raw SMS Content Card (Authentic Message Bubble) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<h2 class="text-label-md font-label-md uppercase tracking-wider font-semibold">Raw Message Content</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">GSM-7 • 1 Segment</span>
+</div>
+<!-- Android Native Bubble Look -->
+<div class="p-3.5 bg-surface-container-low rounded-xl rounded-tl-sm border border-outline-variant/70 text-on-surface font-body-md leading-relaxed relative">“Congratulations! Get <span class="bg-error-container/80 text-on-error-container px-1 rounded font-semibold underline decoration-error/50">70% OFF</span> on all products. Shop now! Exclusive promo code: <span class="bg-surface-container-high px-1 rounded font-mono font-medium text-primary font-semibold">FLASH70</span> <span class="bg-error-container/80 text-on-error-container px-1 rounded font-semibold underline decoration-error/50">valid till midnight</span>.”</div>
+<div class="mt-2.5 flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant px-1">
+<span class="">Payload length: 112 characters</span>
+<span class="text-secondary font-medium">No tracking URL attached</span>
+</div>
+</section>
+<!-- 5. AI Decision & Classification Banner -->
+<section class="bg-surface-container-lowest border-2 border-error/40 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+<!-- Accent indicator strip -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-error"></div>
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[24px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-error font-bold">AI Decision</span>
+</div>
+<div class="text-display-sm font-display-sm text-error font-bold mt-1 tracking-tight">DELETE</div>
+</div>
+<!-- Confidence Pill -->
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1.5 bg-error-container text-on-error-container px-3 py-1 rounded-full font-semibold text-label-md font-label-md">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="">98% confidence</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant mt-1">Heuristic Model v4.2</span>
+</div>
+</div>
+<!-- Confidence Visual Meter -->
+<div class="mt-3">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full transition-all duration-500" style="width: 98%;"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mt-1">
+<span class="">Threshold: 75%</span>
+<span class="font-medium text-error">98% High Precision</span>
+</div>
+</div>
+<!-- Classification & Buffer State -->
+<div class="mt-4 pt-3 border-t border-outline-variant flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Classification:</span>
+<span class="bg-surface-container-high text-primary px-2.5 py-0.5 rounded-full text-label-md font-label-md font-semibold">
+              Promotional / Marketing Spam
+            </span>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[18px]">inventory_2</span>
+<span class="">Message moved to <strong class="text-on-surface">deleted items</strong> (safe buffer for 30 days)</span>
+</div>
+</div>
+</section>
+<!-- 6. Explainability Card: "Why did AI make this decision?" -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm"><div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-primary text-[20px]">psychology</span><h2 class="text-title-md font-title-md text-on-surface font-semibold">Why did AI make this decision?</h2></div><p class="text-body-md font-body-md text-on-surface-variant leading-relaxed mb-4">This message appears to be promotional content and does not contain information that normally requires immediate attention.</p><div class="space-y-2.5"><p class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Key Factor Analysis</p><div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50"><div class="mt-0.5 flex-shrink-0 w-5 h-5 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">check</span></div><div class="text-body-sm font-body-sm text-on-surface flex-1 flex items-center justify-between"><span class="">Commercial discount language detected</span><div class="flex items-center gap-1"><code class="bg-surface-container px-1 py-0.5 rounded font-mono text-error font-semibold text-[13px]">"70% OFF"</code><span class="text-on-surface-variant text-[12px]">promo code</span></div></div></div><div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50"><div class="mt-0.5 flex-shrink-0 w-5 h-5 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">check</span></div><div class="text-body-sm font-body-sm text-on-surface flex-1 flex items-center justify-between"><span class="">Promotional urgency detected</span><div class="flex items-center gap-1"><code class="bg-surface-container px-1 py-0.5 rounded font-mono text-error font-semibold text-[13px]">"valid till midnight"</code><span class="text-on-surface-variant text-[12px]">Shop now</span></div></div></div><div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50"><div class="mt-0.5 flex-shrink-0 w-5 h-5 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">check</span></div><div class="text-body-sm font-body-sm text-on-surface flex-1 flex items-center justify-between"><span class="">No OTP or transaction pattern detected</span><span class="text-on-surface-variant text-label-sm">(Zero financial/auth signatures)</span></div></div><div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/50"><div class="mt-0.5 flex-shrink-0 w-5 h-5 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">check</span></div><div class="text-body-sm font-body-sm text-on-surface flex-1 flex items-center justify-between"><span class="">Sender appears to be a bulk/commercial sender</span><span class="font-mono text-on-surface-variant text-[13px] bg-surface-container px-1.5 py-0.5 rounded">Unverified VM-STORE</span></div></div><div class="mt-3 p-3 rounded-xl bg-surface-container border border-outline-variant/40 flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5 flex-shrink-0">info</span><div class=""><span class="font-semibold text-on-surface">Reversible decision:</span> Moved to Deleted items buffer for 30 days before permanent deletion.</div></div></div></section>
+<!-- 7. User Control Action Buttons -->
+<section class="flex flex-col gap-2.5 pt-2">
+<!-- Primary Button -->
+<button class="w-full h-12 bg-primary text-on-primary rounded-full font-label-lg font-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:bg-secondary active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+<span class="">Undo Deletion (Restore to Inbox)</span>
+</button>
+<!-- Secondary Button -->
+<button class="w-full h-12 bg-surface-container-high text-on-surface rounded-full font-label-lg font-semibold flex items-center justify-center gap-2 hover:bg-surface-variant active:scale-[0.98] transition-all border border-outline-variant" type="button">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="">Always allow messages from this sender</span>
+</button>
+<!-- Secondary Link -->
+<button class="mt-1 text-center text-label-md font-label-md text-secondary hover:text-primary font-semibold py-1.5 active:opacity-75 transition-opacity flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+<span class="">Report inaccurate classification</span>
+</button>
+</section>
+<!-- 8. Safety Note at Bottom -->
+<footer class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-center gap-2 text-on-surface-variant text-center pb-6">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-body-sm font-body-sm">
+          Protected by <strong class="text-on-surface">AI SMS Cleaner</strong> on-device safety heuristics.
+        </p>
+</footer>
+</main>
+<!-- Android Gesture Home Indicator Inset -->
+<div class="w-full flex justify-center pb-2 pt-1">
+<div class="w-32 h-1 bg-on-surface/30 rounded-full"></div>
+</div>
+</div>
+
+
+</body></html>

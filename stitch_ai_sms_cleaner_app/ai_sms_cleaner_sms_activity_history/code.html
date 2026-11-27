@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Activity - AI SMS Cleaner</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Inter Google Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "background": "#faf8ff",
+            "surface-tint": "#4059aa",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#1e3a8a",
+            "surface": "#faf8ff",
+            "outline-variant": "#c5c5d3",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container": "#eaedff",
+            "surface-container-high": "#e2e7ff",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#eef0ff",
+            "on-primary-fixed": "#00164e",
+            "surface-bright": "#faf8ff",
+            "on-secondary-fixed": "#00174b",
+            "on-surface": "#131b2e",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed": "#002114",
+            "primary-fixed-dim": "#b6c4ff",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-container": "#004a32",
+            "inverse-surface": "#283044",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#68dba9",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#dae2fd",
+            "on-surface-variant": "#444651",
+            "primary-fixed": "#dce1ff",
+            "inverse-primary": "#b6c4ff",
+            "on-secondary-container": "#fefcff",
+            "surface-variant": "#dae2fd",
+            "on-primary-container": "#90a8ff",
+            "secondary-fixed": "#dbe1ff",
+            "on-primary": "#ffffff",
+            "primary": "#00236f",
+            "on-background": "#131b2e",
+            "outline": "#757682",
+            "secondary": "#0051d5",
+            "on-tertiary-fixed-variant": "#005137",
+            "tertiary": "#003120",
+            "on-tertiary-container": "#4ac08f",
+            "tertiary-fixed": "#85f8c4",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#316bf3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "spacing-xs": "0.5rem",
+            "gutter-mobile": "0.75rem",
+            "spacing-3xl": "2.5rem",
+            "spacing-md": "1rem",
+            "spacing-4xs": "0.125rem",
+            "spacing-xl": "1.5rem",
+            "margin-mobile": "1rem",
+            "spacing-sm": "0.75rem",
+            "spacing-3xs": "0.25rem",
+            "spacing-2xs": "0.375rem",
+            "spacing-lg": "1.25rem",
+            "margin-tablet": "1.5rem",
+            "spacing-2xl": "2rem",
+            "gutter-tablet": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "display-sm": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.015em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom scrollbar hiding for clean M3 horizontal filter chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Frame Container (Max 440px for canonical Android phone viewport) -->
+<div class="w-full max-w-[440px] bg-background min-h-screen flex flex-col relative pb-24 shadow-2xl">
+<!-- Android Edge-to-Edge System Status Bar -->
+<div class="w-full h-8 px-5 flex justify-between items-center bg-surface select-none pt-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface tracking-normal">10:42 AM</span>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="font-label-sm text-label-sm font-semibold tracking-tighter">5G</span>
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-[16px] leading-none" data-icon="battery_full">battery_full</span>
+</div>
+</div>
+<!-- Top App Bar (Material 3 Styled) -->
+<header class="w-full h-16 px-3 flex items-center justify-between bg-surface sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<button aria-label="Navigate back" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all text-on-surface" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-title-lg text-title-lg font-bold text-on-surface tracking-tight">Activity</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">AI triage history</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Search filter options" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all text-on-surface" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="tune">tune</span>
+</button>
+<button aria-label="More options" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all text-on-surface" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-4 pt-1">
+<!-- M3 Outlined Search Input -->
+<div class="relative w-full mb-3">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</div>
+<input class="w-full h-12 pl-10 pr-10 bg-surface-container-lowest border border-outline-variant rounded-full text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Search messages" type="text">
+<div class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-on-surface-variant">
+<button aria-label="Filter criteria" class="hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips Carousel Group (M3 Utilitarian Standard) -->
+<div class="w-full overflow-x-auto no-scrollbar py-1 mb-3 flex items-center gap-2 select-none -mx-4 px-4"><button class="flex-shrink-0 h-8 px-4 rounded-xl bg-primary-container text-surface-container-lowest font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[16px] leading-none" data-icon="check">check</span><span class="">All (1,248)</span></button><button class="flex-shrink-0 h-8 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-1.5 active:scale-95 transition-all" type="button"><span class="w-2 h-2 rounded-full bg-tertiary-container ring-2 ring-tertiary-fixed"></span><span class="">Kept (1,031)</span></button><button class="flex-shrink-0 h-8 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-1.5 active:scale-95 transition-all" type="button"><span class="w-2 h-2 rounded-full bg-error ring-2 ring-error-container"></span><span class="">Deleted (217)</span></button></div>
+<!-- Quick Triage Summary / Metric Strip -->
+<div class="w-full bg-surface-container-low rounded-xl p-2.5 mb-3.5 flex items-center justify-between border border-outline-variant/50"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim ring-2 ring-tertiary-fixed"></span><span class="font-label-sm text-label-sm font-medium text-on-surface">Automated triage active</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Today: 18 scanned</span></div>
+<!-- Message Activity List -->
+<div class="flex flex-col gap-2.5"><article class="bg-surface-container-lowest/80 border border-outline-variant/70 rounded-2xl p-3.5 shadow-sm transition-all hover:border-outline opacity-90"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container"><span class="material-symbols-outlined text-[18px]" data-icon="delete_outline">delete_outline</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-semibold text-on-surface-variant line-through decoration-error/50">VM-STORE</span><span class="px-1.5 py-0.5 rounded bg-error-container/60 text-on-error-container font-label-sm text-[10px] font-medium">Promotional</span></div><span class="font-label-sm text-label-sm text-outline">10:14 AM</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>Deleted</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface-variant/90 line-clamp-2 pl-10 pr-2">50% OFF today! Shop now on trendy summer collections...</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: Promotional</span><button class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1 px-2.5 py-1 rounded-lg bg-error-container/60 hover:bg-error-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[14px]" data-icon="undo">undo</span>Restore</button></div></article><article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-sm transition-all hover:border-secondary-container"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="account_balance_wallet">account_balance_wallet</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-bold text-on-surface">HDFC-BK</span><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">Bank Transaction</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">9:42 AM</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kept</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface font-medium line-clamp-2 pl-10 pr-2">Your payment of ₹2,450 was successful. Ref #93821034 at Swiggy.</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: Bank Transaction</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>Protected</span></div></article><article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-sm transition-all hover:border-secondary-container"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-bold text-on-surface">VK-OTP</span><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">OTP</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">9:15 AM</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kept</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface line-clamp-2 pl-10 pr-2">Your verification code is <strong class="text-on-surface font-semibold bg-surface-container px-1 py-0.5 rounded">482913</strong>. Valid for 10 minutes. Do not share this code.</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: OTP</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>Protected</span></div></article><article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-sm transition-all hover:border-secondary-container"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="local_shipping">local_shipping</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-bold text-on-surface">BLUDRT</span><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">Delivery Update</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Yesterday</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kept</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface line-clamp-2 pl-10 pr-2">Your BlueDart package #829104 is out for delivery with agent Ramesh.</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: Delivery Update</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="security">security</span>Protected</span></div></article><article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-sm transition-all hover:border-secondary-container"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="train">train</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-bold text-on-surface">IRCTC-TRK</span><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">Travel Update</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Yesterday</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kept</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface line-clamp-2 pl-10 pr-2">PNR 2419082144: Train 12952 Rajdhani Express CNF B3-24. Charting completed.</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: Travel Update</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="security">security</span>Protected</span></div></article><article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-sm transition-all hover:border-secondary-container"><div class="flex items-start justify-between gap-2 mb-1.5"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="shield">shield</span></div><div><div class="flex items-center gap-1.5"><span class="font-title-sm text-title-sm font-bold text-on-surface">AMZN-SEC</span><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-[10px] font-semibold">Security Alert</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Oct 24</span></div></div><div class="flex items-center gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Kept</span><button aria-label="View message details" class="text-on-surface-variant p-0.5 hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button></div></div><p class="font-body-md text-body-md text-on-surface line-clamp-2 pl-10 pr-2">Security alert: Password reset requested for your account. If this was not you, tap here.</p><div class="mt-2.5 pt-2 border-t border-surface-container-high flex items-center justify-between pl-10"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Classification: Security Alert</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>Protected</span></div></article></div>
+</main>
+<!-- Shared Component: BottomNavBar (Active: Activity) -->
+<!-- JSON Schema: labels ["Dashboard", "Activity", "Rules", "Privacy"], icons ["dashboard", "history", "tune", "security"] -->
+<!-- style_shell_layout: "fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface" -->
+<!-- Separation logic: tonal boundary / subtle shadow, borderless shell per guideline -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest shadow-[0_-4px_12px_rgba(15,23,42,0.05)] select-none">
+<!-- Destination 1: Dashboard (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<!-- Destination 2: Activity (ACTIVE - EXACT SEMANTIC MATCH) -->
+<!-- style_active_navigation: "flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container text-primary dark:text-inverse-primary rounded-full px-4 py-1 font-semibold" -->
+<a class="flex flex-col items-center justify-center bg-surface-container-high text-primary rounded-full px-4 py-1 font-semibold active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="history" data-weight="fill" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-sm text-label-sm mt-0.5">Activity</span>
+</a>
+<!-- Destination 3: Rules (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="tune">tune</span>
+<span class="font-label-sm text-label-sm mt-0.5">Rules</span>
+</a>
+<!-- Destination 4: Privacy (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="security">security</span>
+<span class="font-label-sm text-label-sm mt-0.5">Privacy</span>
+</a>
+</nav>
+</div>
+
+
+</body></html>
